@@ -10,6 +10,34 @@ public class HeatSimulation06 {
     private double odlegloscMiedzyPunktami; // deltaX
     private int liczbaKrokow; // liczba kroków czasowych
 
+    public double[] getTemperaturaAktualna() {
+        return temperaturaAktualna;
+    }
+
+    public int getLiczbaPunktow() {
+        return liczbaPunktow;
+    }
+
+    public double[] getTemperaturaNastepna() {
+        return temperaturaNastepna;
+    }
+
+    public double getWspolczynnikPrzewodzenia() {
+        return wspolczynnikPrzewodzenia;
+    }
+
+    public double getKrokCzasowy() {
+        return krokCzasowy;
+    }
+
+    public double getOdlegloscMiedzyPunktami() {
+        return odlegloscMiedzyPunktami;
+    }
+
+    public int getLiczbaKrokow() {
+        return liczbaKrokow;
+    }
+
     public HeatSimulation06(int liczbaPunktow, double wspolczynnikPrzewodzenia, double krokCzasowy,
                             double odlegloscMiedzyPunktami, int liczbaKrokow,
                             double temperaturaLewa, double temperaturaPrawa, double temperaturaPoczatkowa) {

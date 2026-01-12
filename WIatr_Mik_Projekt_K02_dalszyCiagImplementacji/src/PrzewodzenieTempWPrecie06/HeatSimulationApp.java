@@ -7,9 +7,10 @@ public class HeatSimulationApp extends JFrame {
     private HeatEngine engine;
     private WykresPanel panelWykresu;
 
-    public HeatSimulationApp() {
+    public HeatSimulationApp(HeatSimulation06 sym, double tempL, double tempP, double tempPocz)  {
         // 1. Inicjalizacja silnika (punkty, przewodzenie, dt, dx, tempL, tempP, tempPocz)
-        engine = new HeatEngine(60, 0.05, 0.01, 0.1, 100.0, 20.0, 10.0);
+        engine = new HeatEngine(sym.getLiczbaPunktow(),sym.getWspolczynnikPrzewodzenia(),sym.getKrokCzasowy(),sym.getOdlegloscMiedzyPunktami(),tempL,tempP,tempPocz);
+
 
         // 2. Konfiguracja okna
         setTitle("Animacja Rozchodzenia się Ciepła");
@@ -69,9 +70,9 @@ public class HeatSimulationApp extends JFrame {
         }
     }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            new HeatSimulationApp().setVisible(true);
-        });
-    }
+    //public static void main(String[] args) {
+      //  SwingUtilities.invokeLater(() -> {
+       //     new HeatSimulationApp().setVisible(true);
+       // });
+    //}
 }

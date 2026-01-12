@@ -19,7 +19,7 @@ import javax.swing.SwingUtilities;
 //}
 import java.util.Scanner;
 
-public class Main {
+public class  Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -66,19 +66,22 @@ public class Main {
             tempStart = scanner.nextDouble();
         }
 
-        
+
 
         // Uruchomienie symulacji
-        HeatSimulation06 symulacja = new HeatSimulation06(
+        final HeatSimulation06 symulacja = new HeatSimulation06(
                 liczbaPunktow, alpha, deltaT, deltaX, liczbaKrokow,
                 tempLewa, tempPrawa, tempStart
         );
+        final double L= tempLewa;
+        final double P= tempPrawa;
+        final double S = tempStart;
 
         symulacja.uruchomSymulacje();
 
         SwingUtilities.invokeLater(() -> {
             // Tworzymy obiekt naszej aplikacji
-            HeatSimulationApp aplikacja = new HeatSimulationApp();
+            HeatSimulationApp aplikacja = new HeatSimulationApp(symulacja, L, P, S);
 
             // Ustawiamy widoczność okna
             aplikacja.setVisible(true);
